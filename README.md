@@ -51,6 +51,6 @@ The homepage (`index.md`, built with a custom Jekyll layout in [`_layouts/defaul
 
 ## Reuse
 
-Code in `scripts/` is MIT. Data files, figures and report pages are CC BY 4.0
-(see [`LICENSE`](LICENSE)). Raw reads and the full assemblies are not here and
+Code in `scripts/` is MIT ([`LICENSE`](LICENSE)). Data files, figures and
+report pages are CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)). Raw reads and the full assemblies are not here and
 are available on request; sequencing accessions will be added after deposition.

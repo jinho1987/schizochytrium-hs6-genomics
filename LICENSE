@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
-The data files, figures and report pages in this repository (*.tsv, *.csv,
-*.xlsx, *.fasta, *.gff, *.png, *.gif, *.html) are licensed under the Creative
-Commons Attribution 4.0 International License (CC BY 4.0),
-https://creativecommons.org/licenses/by/4.0/ — you may share and adapt them
-with attribution. The work is pre-publication; please cite this repository and
-contact the authors before building on the numbers.
