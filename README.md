@@ -6,6 +6,14 @@ Comparative genomics, transcriptomics, and synthetic-biology part discovery acro
 - **#4 (WT)** — HS6's unmutagenized parental strain
 - **#7** — an independently isolated *Schizochytrium* strain, used as an outgroup comparator
 
+> **This repository is public, and the work is pre-publication.** The manuscript
+> describing HS6 is in preparation and has not been peer reviewed. The genome
+> assemblies are not yet deposited, so coordinates here refer to assemblies
+> without accessions and will need remapping once they exist. Numbers are
+> provisional and may change. Please do not cite them as final, and contact the
+> authors before building on them. Statistical caveats that apply throughout are
+> listed at the end of this file.
+
 **Live site:** https://jinho1987.github.io/schizochytrium-hs6-genomics/
 
 ## Contents
@@ -40,3 +48,9 @@ The homepage (`index.md`, built with a custom Jekyll layout in [`_layouts/defaul
 - **n=1 per genotype/timepoint** — no biological replicates in the RNA-seq. DESeq2 results are internally consistent but a single divergent culture could produce the same signal.
 - Findings are explicitly tiered by evidence strength: genome-sequence-confirmed (e.g. the MVK copy-number duplication, independently verified from raw HiFi reads on **both** strains) vs. transcriptome-correlational (e.g. the MYB3R timing argument) vs. purely computational/untested (e.g. the flux model, the IME candidates).
 - Where an earlier claim in this project turned out to be wrong (a buggy `--max-target-seqs` diamond search, a blank KEGG pathway map from a pathview rendering bug, an "HS6-specific" gene cluster that was actually a KO-assignment artifact), the correction is documented in place rather than silently fixed — see the correction banners in `report1.html`/`report2.html`.
+
+## Reuse
+
+Code in `scripts/` is MIT. Data files, figures and report pages are CC BY 4.0
+(see [`LICENSE`](LICENSE)). Raw reads and the full assemblies are not here and
+are available on request; sequencing accessions will be added after deposition.
