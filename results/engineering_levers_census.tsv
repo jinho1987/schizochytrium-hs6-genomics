@@ -1,0 +1,64 @@
+lever	gene	description	kegg_ko	pfams
+H3K4me3 writer, SET1/COMPASS	g2914	COMPASS (Complex proteins associated with Set1p) component N	ko:K11422	N-SET,RRM_1,SET,SET_assoc
+H3K4me3 writer, SET1/COMPASS	g15152	histone-lysine N-methyltransferase activity	ko:K11422	N-SET,RRM_1,SET
+Acetyltransferase, CBP/p300 type	g1517	TAZ zinc finger, present in p300 and CBP	ko:K04498	Bromodomain,HAT_KAT11,ZZ,zf-TAZ
+Acetyltransferase, CBP/p300 type	g4398	Histone acetylation protein	ko:K04498	Bromodomain,HAT_KAT11,KIX_2,ZZ,zf-TAZ
+Acetyltransferase, CBP/p300 type	g4401	histone acetyltransferase activity	ko:K04498	Bromodomain,HAT_KAT11,KIX_2,ZZ,zf-TAZ
+Acetyltransferase, GCN5 type	g1011	histone acetyltransferase activity	ko:K06062	Acetyltransf_1,Bromodomain
+Acetyltransferase, MYST (g8736 is ESA1, the NuA4 catalytic subunit)	g5581	histone acetyltransferase activity	ko:K11304,ko:K11308	MOZ_SAS,Tudor-knot
+Acetyltransferase, MYST (g8736 is ESA1, the NuA4 catalytic subunit)	g8736	Belongs to the MYST (SAS MOZ) family	ko:K11304	MOZ_SAS,Tudor-knot
+Acetyltransferase, MYST (g8736 is ESA1, the NuA4 catalytic subunit)	g16034	Belongs to the MYST (SAS MOZ) family	ko:K11308	MOZ_SAS,Tudor-knot
+H3K79 methyltransferase, DOT1	g2979	Histone methylation protein DOT1	ko:K11427	DOT1
+H3K79 methyltransferase, DOT1	g3872	Histone-lysine N-methyltransferase, H3 lysine-79 specific	ko:K11427	DOT1
+H3K79 methyltransferase, DOT1	g6147	Histone methylation protein DOT1	-	DOT1
+H3K79 methyltransferase, DOT1	g8018	Histone methylation protein DOT1	-	DOT1
+HP1-type reader (chromo + chromo shadow)	g10831	Chromodomain protein 2	ko:K11585	Chromo,Chromo_shadow
+Enhancer of polycomb-like (NuA4/Tip60 subunit elsewhere)	g7095	Enhancer of polycomb-like protein	ko:K11322	EPL1
+Enhancer of polycomb-like (NuA4/Tip60 subunit elsewhere)	g14995	chromatin organization	ko:K11380,ko:K22184	Bromodomain,EPL1,PHD_2,zf-HC5HC2H_2
+Dicer	g4177	Belongs to the helicase family. Dicer subfamily	ko:K11592	DEAD,Dicer_dimer,Helicase_C,PAZ,ResIII,Ribonuclease_3,dsrm
+End joining, Ku70/Ku80	g8644	to Saccharomyces cerevisiae YKU80 (YMR106C)	ko:K10885	Ku,Ku_N,Ku_PK_bind
+End joining, Ku70/Ku80	g11508	Ku70/Ku80 N-terminal alpha/beta domain	ko:K10884	Ku,Ku_C,Ku_N,SAP
+End joining, ligase IV	g10290	DNA ligase	ko:K10777	BRCT_2,DNA_ligase_A_C,DNA_ligase_A_M,DNA_ligase_A_N,DNA_ligase_IV
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g732	recombinase activity	ko:K04482,ko:K14303	HHH_5,Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g3624	Rad51	ko:K10880	Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g5038	DNA repair protein XRCC3. Source PGD	-	Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g5946	DNA repair protein RAD51 homolog 2	ko:K10869	Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g6880	Rad51	ko:K10879	Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g11414	recA bacterial DNA recombination protein	ko:K10872,ko:K14545	HHH_5,Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g13076	RecA Rad51 DMC1 proteins are involved in homology searching and strand exchange in homologous recombination. They are involved in DNA repair, telomere maintenance, and meiotic recombination	ko:K10870	Rad51
+Recombination, RAD51 and paralogs (g9831, a Tim44 fusion, excluded)	g15170	meiotic DNA recombinase assembly	ko:K10871	Rad51
+Recombination, RAD52 type	g5392	RAD52 DNA repair protein RADC	ko:K10873	Rad52_Rad22
+Recombination, RAD52 type	g10489	regulation of nucleotide-excision repair	ko:K10873	Rad52_Rad22
+Recombination, RAD52 type	g10610	RAD52 homolog, DNA repair protein	ko:K10873	Rad52_Rad22
+Recombination, RAD54	g2175	DNA repair and recombination protein	ko:K10875	Helicase_C,Rad54_N,SNF2_N
+Recombination, MRE11	g595	Belongs to the MRE11 RAD32 family	ko:K10865	Metallophos,Mre11_DNA_bind
+Recombination, RAD50	g6556	DNA repair protein RAD50. Source PGD	-	AAA_23
+Recombination, BRCA2	g8588	BRCA2, helical	ko:K08775	BRCA-2_OB1,BRCA-2_OB3,BRCA-2_helical,BRCA2,Tower
+Replication origin, ORC1-5	g3371	origin recognition complex, subunit	ko:K02606	AAA,AAA_16,ORC4_C
+Replication origin, ORC1-5	g3653	Origin recognition complex, subunit 1	ko:K02603	AAA,BAH,Cdc6_C
+Replication origin, ORC1-5	g14677	Origin recognition complex, subunit 3	ko:K02605	ORC3_N
+Replication origin, ORC1-5	g15006	DNA replication origin binding	ko:K02604,ko:K20472	ORC2
+Replication origin, ORC1-5	g15474	Origin recognition complex (ORC) subunit 5 C-terminus	ko:K02607	AAA_16,ORC5_C
+Replication licensing, CDC6	g875	ATPase family associated with various cellular activities (AAA)	ko:K02213	AAA,AAA_16,AAA_22,Cdc6_C
+MCM helicase, MCM2-7 (MCM3 appears twice)	g4071	Belongs to the MCM family	ko:K02210	MCM,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g4710	DNA replication licensing factor MCM3. Source PGD	-	MCM,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g4711	DNA replication licensing factor MCM3. Source PGD	-	MCM,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g8189	MCM OB domain	ko:K02540	MCM,MCM2_N,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g9547	DNA replication initiation	ko:K02542	MCM,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g9701	DNA replication initiation	ko:K02212	MCM,MCM_N,MCM_OB
+MCM helicase, MCM2-7 (MCM3 appears twice)	g13690	DNA replication licensing factor	ko:K02209,ko:K11592	MCM,MCM_N,MCM_OB,Mg_chelatase
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g4613	CENP-S protein	-	CENP-T_C
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g4718	CENP-W protein	-	CENP-W
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g9837	attachment of mitotic spindle microtubules to kinetochore	ko:K11547	Ndc80_HEC
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g10706	Mis6 domain-containing protein	ko:K11501	CENP-I
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g11663	Centromere protein M (CENP-M)	ko:K11505	CENP-M
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g13682	Mis12 protein	-	Mis12
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g14178	kinetochore assembly	ko:K11506	CENP-N
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g14841	cell division	ko:K10577,ko:K11548	Nuf2
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g15970	Cenp-O kinetochore centromere component	ko:K11552	CENP-O
+Kinetochore, CENP-I/M/N/O/S/W, NDC80, NUF2, MIS12	g16005	CENP-S protein	-	CENP-S
+Histone H3 family (CENH3 candidates among them)	g140	histone H3	ko:K11253,ko:K11254	CENP-T_C,Histone
+Histone H3 family (CENH3 candidates among them)	g1285	Histone H3. Source PGD	-	Histone
+Histone H3 family (CENH3 candidates among them)	g2989	histone H3	ko:K11253	Histone
+Histone H3 family (CENH3 candidates among them)	g5386	Histone H3	ko:K11253	Histone
+Histone H3 family (CENH3 candidates among them)	g9469	histone H3	ko:K11253	Histone

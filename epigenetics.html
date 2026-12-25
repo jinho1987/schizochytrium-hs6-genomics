@@ -6,7 +6,7 @@ title: Epigenetics — DNA methylation and chromatin machinery in Schizochytrium
 <section class="hero">
   <div class="eyebrow"><span class="dot"></span>Schizochytrium &middot; DNA methylation &amp; chromatin</div>
   <h1 class="hero-title">Epigenetics: one methylome exists, and it is <em>not</em> HS6&rsquo;s</h1>
-  <p class="hero-sub">Strain #7 has native PacBio 5mC calls. HS6&rsquo;s sequencing delivery did not include them, and its parent #4 was sequenced on short reads only. This page records what the existing annotation and expression data already say about methylation and chromatin machinery, and which measurement would settle the open questions.</p>
+  <p class="hero-sub">Strain #7 has native PacBio 5mC calls. HS6&rsquo;s sequencing delivery did not include them, and its parent #4 was sequenced on short reads only. This page records what the existing annotation and expression data already say about methylation and chromatin machinery, and which measurement would settle the open questions. Sections 6 to 9 set out a staged direction for using those measurements to improve knockouts, episomal plasmids and CRISPR editing.</p>
   <div class="strain-tags">
     <span class="tag hs6">HS6</span>
     <span class="tag">#4 (WT)</span>
@@ -132,16 +132,95 @@ title: Epigenetics — DNA methylation and chromatin machinery in Schizochytrium
 </section>
 
 <section class="block" id="next">
-  <span class="section-eyebrow">6 &middot; What would settle it</span>
-  <h2>Next steps, cheapest first</h2>
+  <span class="section-eyebrow">6 &middot; Do BAM files suffice?</span>
+  <h2>Only long-read BAMs that kept their modification tags carry methylation, and none is confirmed for HS6 or #4</h2>
+  <p>A BAM file is a container. What it can say about methylation depends on the assay that made it and on whether the per-base modification calls were kept. The table sorts the data types this project has, or could have.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Data type</th><th>Can show</th><th>Cannot show</th><th>On hand (from the <a href="data-inventory.html">data inventory</a>)</th></tr></thead>
+    <tbody>
+      <tr><td>Illumina DNA resequencing alignment</td><td>Variants, coverage, structural changes</td><td>Any base modification</td><td>HS6 and #4: six BAMs (list below). Judged from file names; none has been opened</td></tr>
+      <tr><td>Illumina RNA-seq alignment</td><td>Expression, splice junctions, transcript starts</td><td>DNA methylation</td><td>HS6 and #4, three timepoints, n=1. The alignments sit on the manuscript drive, not in this repository</td></tr>
+      <tr><td>PacBio HiFi BAM that kept <code>MM</code>/<code>ML</code> tags</td><td>5mC at CpG, per read, and per site after alignment</td><td>6mA with the default model; 5mC is not separated from 5hmC</td><td>#7: calls reported (2.7M CpG sites), files not located. HS6: not delivered. Four HS6 alignments (list below) may be HiFi alignments, and are the first to test</td></tr>
+      <tr><td>HiFi reads exported as FASTQ or FASTA</td><td>Sequence only</td><td>All modification calls; the tags are lost on export</td><td>Probably what remains wherever the tags are absent</td></tr>
+      <tr><td>Nanopore native-DNA BAM with modification calls</td><td>5mC, 5hmC and 6mA per read, with the matching model</td><td>Needs fresh high-molecular-weight DNA and a run; 6mA calls need controls</td><td>None for <i>Schizochytrium</i></td></tr>
+      <tr><td>Bisulfite or EM-seq alignment</td><td>5mC plus 5hmC at single-base resolution</td><td>6mA</td><td>None</td></tr>
+      <tr><td>ATAC, MNase, CUT&amp;Tag or ChIP alignment</td><td>Accessibility, nucleosome positions, histone marks</td><td>DNA methylation</td><td>None; needs nuclei (section 7)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>Files named in the inventory.</b> Likely short-read: <code>HS6.bwa_mem_sorted.bam</code>, <code>HS4.bwa_mem_sorted.bam</code>, <code>HS6_HS6.sorted.bam</code>, <code>HS6_HS4.sorted.bam</code>, <code>HS6_illumina_results.bam</code>, <code>WT_reseq.dedup.bam</code>. Possibly long-read, 1.4&ndash;2.2 GB each, alignments of reads to four candidate HS6 assemblies: <code>02_hifiasm_decont_HS6_nextpolish2_assembly.sorted.bam</code> and the same name with <code>flye</code>, <code>nextdenovo</code> or <code>masurca</code> in place of <code>hifiasm</code>. Their names do not settle whether the reads were HiFi.</p>
+  <p>Two commands settle what a given BAM is. <code>samtools view -H x.bam | grep -E '^@(RG|PG)'</code> shows the platform and the aligner. <code>samtools view x.bam | head -n 1000 | grep -c 'MM:Z:'</code> returns a non-zero count only if modification tags survived.</p>
+  <div class="callout finding">
+    <span class="lbl">Short answer</span>
+    <p style="margin:0;">No, for the question that matters most. The HS6 and #4 alignments on hand look like short-read files, which cannot carry a modification call. If a long-read BAM does hold <code>MM</code>/<code>ML</code> tags, it gives 5mC at CpG for HS6 only, since #4 has no long-read data. That is the narrowest of the questions below: 6mA and chromatin state need new material.</p>
+  </div>
+</section>
+
+<section class="block" id="direction">
+  <span class="section-eyebrow">7 &middot; A direction, in four gates</span>
+  <h2>Measure the cheap thing first, and tie each measurement to an engineering decision</h2>
+  <p>The aim is to engineer HS6 better: knockouts with little exogenous DNA, episomal plasmids that persist, and efficient CRISPR editing. The gates run from cheapest to most expensive, and a negative gate stops the branch it controls, not the whole plan. Gate 0 comes first; Gates 1 and 3 can run in parallel because neither depends on the other; Gate 2 follows only a positive Gate 1; Gate 4 starts as reporter lines become available from the promoter work (section 9). The go/no-go values are provisional starting points, not validated thresholds.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Gate</th><th>Question and measurement</th><th>Go / no-go</th><th>What it unlocks</th></tr></thead>
+    <tbody>
+      <tr><td><b>0</b><br>No new data<br>(days)</td><td><b>What is already there?</b> Locate and summarise the #7 call set: mean CpG methylation by gene body, promoter and repeat or transposable-element sequence, strand symmetry, and CpG observed/expected in the #7 assembly. Run the BAM test above on the four long-read candidates. Ask the provider for HS6&rsquo;s original HiFi BAM with modification tags; if the run did not record them, HS6 would need re-sequencing. Repeat the machinery census on the full proteome of both strains (the protein FASTA is not in this repository), adding the families absent from the annotated subset: a divergent H3 for CENH3, EZH/EED/SUZ12, Argonaute.</td><td>&mdash;</td><td>Whether Gate 2 can reuse existing data, and which marks Gate 3 should target</td></tr>
+      <tr><td><b>1</b><br>Bulk assay<br>(weeks)</td><td><b>Is there DNA methylation worth mapping?</b> LC-MS/MS of 5mC, 5hmC and 6mA as a fraction of C and A, on #4, HS6 and #7 at two growth stages, with standards and an <i>E. coli</i> dam<sup>+</sup> control. Cross-check by methylation-sensitive restriction digestion or a dot blot.</td><td>5mC below about 0.1% of cytosines: set DNA methylation aside. A 6mA value near the detection floor counts as zero until a second method agrees, because bacterial contamination and RNA carry-over are common artefacts</td><td>Whether to pay for Gate 2</td></tr>
+      <tr><td><b>2</b><br>Mapping<br>(months; only if Gate 1 is positive)</td><td><b>Where is it, and does it differ between HS6 and #4?</b> PacBio HiFi or nanopore native DNA (EM-seq if 5mC alone is enough), including #4, which has no long-read data, with three biological replicates per strain and stage, unmethylated controls from PCR or whole-genome amplification, and a methylated spike-in.</td><td>A difference between HS6 and #4 that exceeds the replicate spread</td><td>Methylation of promoters, repeats and ARS-like regions; whether a plasmid or knockout cassette is silenced by methylation</td></tr>
+      <tr><td><b>3</b><br>Chromatin<br>(months; run whatever Gate 1 says)</td><td><b>Which regions are open, and which marks sit where?</b> Nuclei isolation first: the thick cell wall must come off, and the candidate enzymes on the <a href="lysis-enzymes.html">lysis page</a> are a starting point once shown to work. Then ATAC-seq or MNase-seq and CUT&amp;Tag for H3K4me3 and H3K27ac, optionally H3K9me3, on the same cultures as a new RNA-seq with three biological replicates. Include the g6124 locus (section 5).</td><td>Clear enrichment at annotated starts and a nucleosomal fragment ladder. If absent, fix the nuclei preparation before interpreting anything</td><td>Independent support for the promoter transcript starts; nucleosome-free promoter limits; chromatin state at candidate landing pads and Cas9 targets</td></tr>
+      <tr><td><b>4</b><br>Engineering tests<br>(months; uses the promoter reporter lines)</td><td><b>Do chromatin and methylation explain, and can they fix, the engineering problems?</b> Six tests, listed next.</td><td>Per test</td><td>Rules for where and how to integrate, a more permissive host, better editing, stable episomes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Gate 4: the engineering tests</h3>
   <ol>
-    <li><b>Find and summarise the #7 call set.</b> Mean CpG methylation, split by gene body, promoter and repeat or transposable-element sequence, strand symmetry, and CpG observed/expected in the #7 assembly. This needs no new sequencing and says whether 5mC is a substantial layer at all.</li>
-    <li><b>Ask the sequencing provider for HS6&rsquo;s original HiFi BAM with base-modification tags (<code>MM</code>/<code>ML</code>).</b> PacBio&rsquo;s on-instrument 5mC calls are stored in those BAM tags and are lost when reads are exported as FASTQ or FASTA, so converted files cannot be used. If the run did not record modification calls, they may not be recoverable and the reads would need re-sequencing. HS6 vs #7 then only makes sense in alignable regions.</li>
-    <li><b>Add #4 for the comparison that matters.</b> Long-read 5mC data for #4, with at least three biological replicates per strain at matched stages. Replication is what makes a differential-methylation call interpretable.</li>
-    <li><b>Finish the machinery census on the full proteome.</b> Search all 16,088 predicted proteins, and #7&rsquo;s, for <code>DNA_methylase</code>, <code>MT-A70</code>, <code>Tet_JBP</code>, <code>SAD_SRA</code> and <code>zf-CXXC</code>. The eggNOG pass covers only 56.8%. This needs the protein FASTA, which is not in the repository.</li>
-    <li><b>Histone-level assays at the g6124 locus.</b> CUT&amp;Tag or ChIP for marks chosen after checking which writer families are present, or ATAC-seq, on HS6 vs #4.</li>
-    <li><b>6mA is a separate question.</b> The MT-A70 family is present, but PacBio&rsquo;s default on-instrument modification calls typically cover 5mC at CpG, not 6mA. A 6mA question needs a dedicated approach.</li>
+    <li><b>A position-effect map.</b> The promoter protocol produces many independent reporter integrants. Map each integration site by nanopore sequencing, score reporter output and the fraction of silenced cells, and relate both to the local accessibility and marks from Gate 3. The result is a rule for where integration works and a short list of neutral landing pads for targeted knockouts and insertions.</li>
+    <li><b>Silencing and its reversal.</b> Passage reporter lines for about 30 generations without selection, with and without a histone-deacetylase inhibitor (and 5-azacytidine only if Gate 1 is positive). If silencing falls, a chromatin route is confirmed and can be exploited; if not, look at copy number, recombination and rearrangement. Inhibitor uptake in <i>Schizochytrium</i> is untested.</li>
+    <li><b>A permissive host.</b> Mutagenise HS6 or #4 (EMS, as for HS6 itself), sort for strong reporter expression from a silencing-prone integrant, and sequence the sorted mutants. In <i>Chlamydomonas</i>, the UV-mutagenised strains UVM4 and UVM11 were isolated for strong nuclear-transgene expression (Neupert et al. 2009, <i>Plant J.</i>), and later work traced the phenotype to a sirtuin-type histone deacetylase in a silencing pathway that acts selectively on transgenic DNA (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7722844/">Neupert et al. 2020, <i>Nat. Commun.</i></a>). <i>Schizochytrium</i> has seven SIR2-family genes (section 3), so the same route is at least conceivable here; that is a hypothesis.</li>
+    <li><b>Editing and chromatin.</b> With a reporter at loci of different accessibility, measure Cas9 cutting and repair outcomes by amplicon sequencing and ask whether ATAC signal predicts efficiency. This separates guide quality from chromatin, which a single locus cannot. The promoter search covers RNA polymerase II only, so a polymerase III (U6 or tRNA) promoter for guide RNA is a separate gap.</li>
+    <li><b>The repair balance for knockouts.</b> Ku70 (g11508), Ku80 (g8644) and a ligase IV candidate (g10290) are annotated. Count targeted against random integrants for a standard cassette with 800 bp arms. If targeted events are rare, test whether lowering end joining raises them, as <i>ku70</i> and ligase IV deletions do in several filamentous fungi, preferably in a strain other than the production strain.</li>
+    <li><b>Episome maintenance.</b> Test the 254 ARS-like candidates in a pooled, barcoded library if transformation efficiency allows (a pooled screen needs far more independent transformants than there are candidates), and map them by CUT&amp;Tag once an ORC subunit or the centromeric histone is tagged. Check whether introduced plasmids acquire nucleosomes or methylation, which would explain their loss or silencing.</li>
   </ol>
+</section>
+
+<section class="block" id="levers">
+  <span class="section-eyebrow">8 &middot; Machinery relevant to engineering</span>
+  <h2>The annotated gene set already says which assays are worth running</h2>
+  <p>Same method and same limit as section 2: exact Pfam and KEGG assignments from eggNOG-mapper on the 9,134 annotated gene models (56.8% of 16,088), so &ldquo;not found&rdquo; means absent from that subset. These are annotation-level calls and none has been tested.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Lever</th><th>Found</th><th>Not found</th><th>What it suggests</th></tr></thead>
+    <tbody>
+      <tr><td>H3K4me3, the promoter mark</td><td>SET1/COMPASS g2914; a second SET1-type model, g15152</td><td>&mdash;</td><td>H3K4me3 CUT&amp;Tag is justified and should mark active transcript starts</td></tr>
+      <tr><td>Histone acetylation</td><td>CBP/p300-type g1517, g4398, g4401 (the last two are adjacent models with identical domains, possibly one gene split or duplicated); GCN5-type g1011; MYST g16034, g5581 and ESA1 g8736; 12 deacetylase and 7 sirtuin genes (section 3)</td><td>&mdash;</td><td>H3K27ac or H3K9ac CUT&amp;Tag; deacetylase inhibitors are a usable perturbation</td></tr>
+      <tr><td>H3K9 methylation and HP1</td><td>HP1-type chromodomain with chromo shadow domain, g10831</td><td>A writer among the 33 SET-domain genes has not been assigned</td><td>H3K9me3 is plausible, not established; profile it after H3K4me3 and acetylation</td></tr>
+      <tr><td>H3K27me3, PRC2</td><td>Enhancer-of-polycomb-like g7095 and g14995, which, with ESA1 (g8736), are consistent with a NuA4/Tip60 acetyltransferase complex rather than PRC2</td><td>EZH, EED, SUZ12</td><td>Low priority until the full proteome is searched</td></tr>
+      <tr><td>Small RNA</td><td>Dicer g4177</td><td>Argonaute/PIWI; RNA-dependent RNA polymerase</td><td>An RNAi-based tool, or an RNAi route to transgene silencing, is unsupported for now</td></tr>
+      <tr><td>End joining</td><td>Ku70 g11508, Ku80 g8644, ligase IV candidate g10290 (K10777 and the DNA_ligase_IV family)</td><td>XRCC4, XLF (poorly conserved in sequence, so easily missed)</td><td>The canonical pathway is present; a lever for knockouts if targeted events are rare</td></tr>
+      <tr><td>Homologous recombination</td><td>RAD51 g732 with RAD51B g5946, RAD51C g13076, RAD51D g15170, XRCC2 g6880, XRCC3 g5038 and two further Rad51-domain genes (g3624, g11414); RAD52-type g5392, g10489, g10610; RAD54 g2175; MRE11 g595; RAD50 g6556; BRCA2 g8588</td><td>&mdash;</td><td>The core homologous-recombination proteins are all annotated, which supports arm-based knockouts</td></tr>
+      <tr><td>Replication origins</td><td>ORC1&ndash;5 (g3653, g15006, g14677, g3371, g15474); CDC6 g875; MCM2&ndash;7 (g8189, g4710 and g4711, g9701, g13690, g9547, g4071)</td><td>ORC6, CDT1</td><td>ORC-based mapping of the 254 ARS-like candidates is possible if a subunit can be tagged</td></tr>
+      <tr><td>Centromere</td><td>CENP-I g10706, CENP-M g11663, CENP-N g14178, CENP-O g15970, CENP-S g16005 and g4613, CENP-W g4718; NDC80 g9837, NUF2 g14841, MIS12 g13682</td><td>CENH3 itself</td><td>CENP-N binds the CENH3 nucleosome in other eukaryotes, so a CENH3 is expected. Candidates are among the five H3-family genes (g140, g1285, g2989, g5386, g9469) and need the full proteome to settle; g140 carries both H3 and H4 assignments, which suggests a fused or mis-assigned model. Finding it is the route to a centromere-based episome</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Every gene list in this table is regenerated by <code>scripts/engineering_levers_census.py</code>, which also prints any lever whose result differs from the lists quoted here.</p>
+</section>
+
+<section class="block" id="promoter-link">
+  <span class="section-eyebrow">9 &middot; Where this meets the promoter work</span>
+  <h2>Chromatin data would test the promoter estimates, and the promoter assay supplies the reporter lines</h2>
+  <ul>
+    <li><b>Transcript starts.</b> The endogenous promoter set in the <a href="https://github.com/jinho1987/schizochytrium-hs6/tree/main/promoters">schizochytrium-hs6 repository</a> is anchored on transcript starts estimated from read coverage. H3K4me3 and ATAC peaks at those positions would support them independently, to within about a nucleosome and not to the base, so 5&prime; RACE remains the way to fix an exact start.</li>
+    <li><b>Promoter limits.</b> Nucleosome-free stretches in MNase or ATAC data suggest where a truncation can stop. The promoter protocol&rsquo;s truncation ladder (150 to 1,500 bp) tests that directly.</li>
+    <li><b>The poly-T run in g10467.</b> The longest homopolymer among the round-1 promoters is a 20 bp poly-T. Poly(dA:dT) tracts often exclude nucleosomes and can act as promoter elements, and MNase-seq can show whether this one does.</li>
+    <li><b>Reporter lines.</b> The promoter protocol&rsquo;s integrants are the material for the position-effect map in Gate 4. Silencing is also a named failure mode there, tested by a 30-generation passage in its Stage 2.</li>
+  </ul>
+  <p>The older promoter ranking on <a href="report4.html#promoters">Extended Analyses</a> is a first pass (normalised counts, 1.5 kb upstream of the start codon). The dedicated repository supersedes it for choosing promoters: it anchors on estimated transcript starts, ranks by TPM, and carries a staged validation protocol.</p>
 </section>
 
 <section class="block" id="downloads">
@@ -150,6 +229,8 @@ title: Epigenetics — DNA methylation and chromatin machinery in Schizochytrium
   <div class="table-wrap"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
     <tr><td><a href="results/epigenetic_machinery_inventory.tsv" download>epigenetic_machinery_inventory.tsv</a></td><td>All 152 machinery genes: category, Pfam families, annotation, eggNOG best-hit level and E-value, HS6-vs-#4 log2FC and padj</td></tr>
     <tr><td><a href="https://github.com/jinho1987/schizochytrium-hs6-genomics/blob/main/scripts/epigenetic_machinery_inventory.py">epigenetic_machinery_inventory.py</a></td><td>Produces the table and every number in sections 2&ndash;4. Run <code>python3 scripts/epigenetic_machinery_inventory.py</code> from the repository root</td></tr>
+    <tr><td><a href="results/engineering_levers_census.tsv" download>engineering_levers_census.tsv</a></td><td>Section 8: 63 rows, one per lever and gene, with annotation, KEGG ortholog and Pfam families</td></tr>
+    <tr><td><a href="https://github.com/jinho1987/schizochytrium-hs6-genomics/blob/main/scripts/engineering_levers_census.py">engineering_levers_census.py</a></td><td>Produces the table and every gene list in section 8, and prints any lever whose result differs from the lists quoted on this page. Run <code>python3 scripts/engineering_levers_census.py</code> from the repository root</td></tr>
   </tbody></table></div>
-  <p>Inputs are <code>results/eggnog/hs6_eggnog.emapper.annotations.tsv</code> and <code>results/volcano_data.tsv</code>, both already in the repository.</p>
+  <p>Inputs are <code>results/eggnog/hs6_eggnog.emapper.annotations.tsv</code> and <code>results/volcano_data.tsv</code>, both already in the repository. The section 8 census reads only the eggNOG file.</p>
 </section>

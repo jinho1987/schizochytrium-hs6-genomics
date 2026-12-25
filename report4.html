@@ -240,6 +240,10 @@ a{color:var(--teal-ink);}
   <section id="promoters">
     <div class="sec-head"><span class="sec-num">01</span><h2>Endogenous promoter candidates</h2></div>
     <p class="lede">Ranked 13,529 genes by expression level and stability across all 6 RNA-seq libraries (3 timepoints &times; 2 genotypes), keeping only genes robustly expressed in every library (min count &gt;5) and <b>not</b> significantly affected by genotype &mdash; the point being a promoter that behaves consistently in both the WT and mutant genetic background.</p>
+    <div class="callout caveat">
+      <span class="lbl">Superseded for promoter choice</span>
+      <p>This first pass ranks genes by normalised counts and takes 1.5&nbsp;kb upstream of the start codon. The dedicated <a href="https://github.com/jinho1987/schizochytrium-hs6/tree/main/promoters">endogenous promoter repository</a> anchors on estimated transcript starts, ranks by TPM, and carries a staged validation protocol; use it to choose promoters. Of the seven genes in the table below, two (g227 and g827) are among its 56 key genes, and it flags g827 as unreliable because the annotated start exon of g827 is poorly supported by reads.</p>
+    </div>
     <div class="stat-grid">
       <div class="stat-card"><div class="v">13,529</div><div class="k">total genes with count data</div></div>
       <div class="stat-card"><div class="v">10,398</div><div class="k">robustly expressed (all 6 libraries)</div></div>
